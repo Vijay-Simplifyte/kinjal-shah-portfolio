@@ -1,5 +1,4 @@
 import type { ProfileData } from "@/types/portfolio";
-import { SITE_URL } from "@/lib/site";
 
 export const PROFILE_DATA: ProfileData = {
   name: "Kinjal Shah",

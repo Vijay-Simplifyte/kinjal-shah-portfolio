@@ -2,18 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  X,
-  Printer,
-  Download,
-  Mail,
-  Phone,
-  MapPin,
-  Globe,
-  ExternalLink,
-} from "lucide-react";
+import { X, Printer, Download } from "lucide-react";
 import { PROFILE_DATA } from "@/data/profile";
-import { LinkedinIcon, GithubIcon, BehanceIcon } from "@/components/SocialIcons";
 import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 

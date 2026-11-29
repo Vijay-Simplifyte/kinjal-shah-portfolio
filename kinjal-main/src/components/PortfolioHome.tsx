@@ -987,14 +987,37 @@ export default function PortfolioHome() {
                 <div className="tl rv">
                   <b>B.Sc. Information Technology</b>
                   <small>
-                    Maharaja Krushnakumarsinhji Bhavnagar University · 2023 – 2026
+                    Maharaja Krushnakumarsinhji Bhavnagar University (MKBU) · 2023 – 2026
                   </small>
                   <ul>
                     <li>
-                      Web Technologies, Software Engineering, DBMS,
-                      Human-Computer Interaction.
+                      Studied Web Technologies, Software Engineering, Database
+                      Management Systems (DBMS), Computer Logic, and
+                      Human-Computer Interaction (HCI).
+                    </li>
+                    <li>
+                      Languages and Technologies: HTML, CSS, Java, PHP, C++,
+                      Oracle, PL/SQL, and C#.NET.
                     </li>
                   </ul>
+                </div>
+
+                {/* Design Principles — fills the left column's remaining space */}
+                <div className="principles rv">
+                  <h3 className="principles-heading rv">Design principles</h3>
+                  <div className="principles-grid-vert">
+                    {PROFILE_DATA.principles.map((p, idx) => (
+                      <div
+                        key={p.title}
+                        className="principle-card rv"
+                        data-index={`0${idx + 1}`}
+                        style={{ "--d": `${idx * 100}ms` } as CSSProperties}
+                      >
+                        <h4>{p.title}</h4>
+                        <p>{p.desc}</p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
 
@@ -1003,15 +1026,7 @@ export default function PortfolioHome() {
                   UI/UX
                 </h3>
                 <div className="sk">
-                  {[
-                    "Website UI",
-                    "Landing pages",
-                    "Mobile screens",
-                    "Wireframing",
-                    "Prototyping",
-                    "Figma Auto Layout",
-                    "Visual hierarchy",
-                  ].map((skill, idx) => (
+                  {PROFILE_DATA.skillsUIUX.map((skill, idx) => (
                     <span
                       key={skill}
                       className="rv"
@@ -1024,16 +1039,7 @@ export default function PortfolioHome() {
 
                 <h3 className="rv">Graphic and brand</h3>
                 <div className="sk">
-                  {[
-                    "Social media",
-                    "Posters",
-                    "Brochures",
-                    "Visiting cards",
-                    "ID cards",
-                    "Book covers",
-                    "Standees",
-                    "Logos",
-                  ].map((skill, idx) => (
+                  {(PROFILE_DATA.skillsGraphic ?? []).map((skill, idx) => (
                     <span
                       key={skill}
                       className="rv"
@@ -1046,16 +1052,36 @@ export default function PortfolioHome() {
 
                 <h3 className="rv">Tools</h3>
                 <div className="sk">
-                  {[
-                    "Figma",
-                    "Canva",
-                    "Photoshop",
-                    "Lovable",
-                    "Google Stitch",
-                    "Framer",
-                    "Ideogram",
-                    "Brandmark",
-                  ].map((skill, idx) => (
+                  {(PROFILE_DATA.skillsTools ?? []).map((skill, idx) => (
+                    <span
+                      key={skill}
+                      className="rv"
+                      style={{ "--d": `${idx * 55}ms` } as CSSProperties}
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+
+                <h3 className="rv ab-skills-subhead">
+                  Frontend Fundamentals
+                  <em className="ab-skills-subhead-note"> — foundational knowledge</em>
+                </h3>
+                <div className="sk">
+                  {PROFILE_DATA.skillsTechnical.map((skill, idx) => (
+                    <span
+                      key={skill}
+                      className="rv"
+                      style={{ "--d": `${idx * 55}ms` } as CSSProperties}
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+
+                <h3 className="rv">Collaboration</h3>
+                <div className="sk">
+                  {PROFILE_DATA.skillsSoft.map((skill, idx) => (
                     <span
                       key={skill}
                       className="rv"

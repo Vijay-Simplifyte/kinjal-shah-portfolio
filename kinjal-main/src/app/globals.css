@@ -1467,6 +1467,23 @@ dialog .thumb { height: 170px; }
 }
 .ab-heading-uiux { margin-top: 0; }
 
+/* Frontend Fundamentals / sub-section heading variant */
+.ab-skills-subhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px;
+}
+.ab-skills-subhead-note {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: none;
+  color: var(--mute);
+  opacity: .75;
+}
+
 .ab p { color: var(--mute); line-height: 1.72; font-size: 16px; }
 .ab p+p { margin-top: 16px; }
 
@@ -1534,6 +1551,121 @@ dialog .thumb { height: 170px; }
   border-color: var(--acc);
   color: var(--onacc);
   transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Design Principles — card grid
+   ========================================================================== */
+
+.principles {
+  margin-top: 32px;
+}
+
+.principles-heading {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: .14em !important;
+  text-transform: uppercase !important;
+  color: var(--acc) !important;
+  margin: 0 0 20px !important;
+  padding-bottom: 10px !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+
+/* Vertical stack — used inside the left column of .ab */
+.principles-grid-vert {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Legacy horizontal grid kept for any future use */
+.principles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* Each card gets a unique accent via nth-child */
+.principle-card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px 24px 28px;
+  overflow: hidden;
+  transition: border-color .3s, box-shadow .3s, transform .3s;
+}
+
+/* Top accent bar — full width, thin */
+.principle-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--acc);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  transform: scaleX(0.35);
+  transform-origin: left;
+  transition: transform .35s cubic-bezier(.4,0,.2,1);
+}
+
+/* Each card's bar gets a slightly different shade */
+.principle-card:nth-child(2)::before { background: var(--acc2); }
+.principle-card:nth-child(3)::before {
+  background: linear-gradient(90deg, var(--acc), var(--acc2));
+}
+
+.principle-card:hover::before { transform: scaleX(1); }
+
+.principle-card:hover {
+  border-color: rgba(212,114,74,.30);
+  box-shadow: 0 10px 32px -10px rgba(26,18,8,.13);
+  transform: translateY(-3px);
+}
+
+/* Subtle card-index number in the corner */
+.principle-card::after {
+  content: attr(data-index);
+  position: absolute;
+  top: 16px; right: 18px;
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: 1;
+  color: var(--acc);
+  opacity: .07;
+  font-family: var(--font-heading);
+  pointer-events: none;
+  user-select: none;
+}
+
+.principle-card h4 {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: var(--ink);
+  margin: 0 0 10px;
+  line-height: 1.25;
+}
+
+.principle-card p {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--mute);
+  margin: 0;
+}
+
+@media (max-width: 860px) {
+  .principles-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .principles { margin-top: 24px; }
+  .principles-grid { grid-template-columns: 1fr; gap: 12px; }
+  .principle-card { padding: 20px 18px 20px 20px; }
+  .principle-card h4 { font-size: 14px; }
+  .principle-card p { font-size: 13px; }
 }
 
 /* ==========================================================================
